@@ -16,6 +16,16 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    document-skills = {
+      url = "github:nhooey/document-skills";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
+      };
+    };
   };
 
   outputs =
@@ -48,7 +58,12 @@
       flake.homeModules.default = import ./nix/home-module.nix self;
 
       perSystem =
-        { pkgs, self', ... }:
+        {
+          pkgs,
+          self',
+          system,
+          ...
+        }:
         let
           python = pkgs.python3.withPackages (
             ps:
@@ -77,6 +92,10 @@
             projectRootFile = "flake.nix";
             programs.nixfmt.enable = true;
             programs.ruff-format.enable = true;
+            settings.formatter.markdown-sentence-per-line = {
+              command = pkgs.lib.getExe inputs.document-skills.packages.${system}.markdown-sentence-per-line;
+              includes = [ "*.md" ];
+            };
           };
 
           devshells.default = {
