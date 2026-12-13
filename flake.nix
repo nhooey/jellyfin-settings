@@ -8,12 +8,8 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     systems.url = "github:nix-systems/default";
-    agent-skills-nix = {
-      url = "github:nhooey/agent-skills-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
+    devshell = {
+      url = "github:numtide/devshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     document-skills = {
@@ -23,8 +19,11 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skills-nix.follows = "agent-skills-nix";
       };
+    };
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -38,19 +37,9 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import systems;
       imports = [
-        inputs.agent-skills-nix.flakeModules.devshellSkills
+        inputs.devshell.flakeModule
         inputs.treefmt-nix.flakeModule
       ];
-
-      agent-skills-nix.devshellSkills = {
-        # Not `jellyfin-settings`: the dev shell puts a launcher by its name
-        # on PATH, which would shadow the command of that name.
-        name = "jellyfin-settings-dev";
-        motd = ''
-          {bold}{14}🎬 Entering the jellyfin-settings dev shell{reset}
-          Run {bold}menu{reset} to list available commands.
-        '';
-      };
 
       # services.jellyfin-settings, for Home Manager:
       #     imports = [ inputs.jellyfin-settings.homeModules.default ];
@@ -99,6 +88,13 @@
           };
 
           devshells.default = {
+            # Not `jellyfin-settings`: the dev shell puts a launcher by its name
+            # on PATH, which would shadow the command of that name.
+            name = "jellyfin-settings-dev";
+            motd = ''
+              {bold}{14}🎬 Entering the jellyfin-settings dev shell{reset}
+              Run {bold}menu{reset} to list available commands.
+            '';
             packages = [
               python
               pkgs.ruff
@@ -110,11 +106,28 @@
               }
             ];
             commands = [
+              # format
+              {
+                category = "format";
+                name = "fmt";
+                help = "format Nix, Python, and Markdown files";
+                command = "nix fmt";
+              }
+
+              # run
               {
                 category = "run";
                 name = "jellyfin-settings";
                 help = "the command, run from the source tree (apply, diff, config show)";
                 command = ''python -m jellyfin_settings "$@"'';
+              }
+
+              # test
+              {
+                category = "test";
+                name = "check";
+                help = "run all flake checks (package, home-module, ruff, treefmt)";
+                command = "nix flake check";
               }
               {
                 category = "test";
