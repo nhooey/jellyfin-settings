@@ -9,7 +9,7 @@ A Nix flake whose Home Manager module declares Jellyfin's settings, and a Python
 - `tests/`: pytest unit tests, with respx mocking Jellyfin.
 - `nix/package.nix`: the package; `nix/home-module.nix`: the Home Manager module; `nix/tests/home-module.nix`: its evaluation check.
 - `scripts/`: shell scripts the dev shell and `nix flake check` run.
-- `skills-devshell/`: the sub-flake that installs the project's skills into `.agents/skills/` when the dev shell starts.
+- `.agents/skills.yaml`: manifest declaring the project's AI skills.
 
 ## Build and test
 
