@@ -61,7 +61,7 @@ let
     (lib.evalModules {
       modules = [
         stubs
-        (import ../home-module.nix self)
+        (import ../../nix/modules/home-manager/default.nix self)
         { services.jellyfin-settings = settings; }
       ];
       specialArgs.pkgs = onHost isDarwin;

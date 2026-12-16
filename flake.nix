@@ -39,13 +39,13 @@
       # services.jellyfin-settings, for Home Manager:
       #     imports = [ inputs.jellyfin-settings.homeModules.default ];
       #     services.jellyfin-settings = { enable = true; apiKey.item = "<id>"; ... };
-      flake.homeModules.default = import ./nix/home-module.nix self;
+      flake.homeModules.default = import ./nix/modules/home-manager/default.nix self;
 
       perSystem =
         { pkgs, ... }:
         {
           # The unit tests run in the package's build.
-          packages.default = pkgs.callPackage ./nix/package.nix { };
+          packages.default = pkgs.callPackage ./nix/packages/default.nix { };
         };
     };
 }

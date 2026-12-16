@@ -6,8 +6,8 @@ A Nix flake whose Home Manager module declares Jellyfin's settings, and a Python
 ## Layout
 
 - `src/jellyfin_settings/`: the Python package; `plan.py` is pure, `jellyfin.py` does the HTTP calls, `cli.py` is the typer command.
-- `tests/`: pytest unit tests, with respx mocking Jellyfin.
-- `nix/package.nix`: the package; `nix/home-module.nix`: the Home Manager module; `nix/tests/home-module.nix`: its evaluation check.
+- `tests/`: pytest unit tests (with respx mocking Jellyfin) and `tests/nix/home-module.nix` (the Home Manager module evaluation check).
+- `nix/packages/default.nix`: the package; `nix/modules/home-manager/default.nix`: the Home Manager module.
 - `scripts/`: shell scripts the dev shell and `nix flake check` run.
 - `.agents/skills.yaml`: manifest declaring the project's AI skills.
 
