@@ -29,7 +29,7 @@
     {
       checks.package = package;
 
-      checks.home-module = pkgs.callPackage ../nix/tests/home-module.nix { inherit self; };
+      checks.home-module = pkgs.callPackage ../tests/nix/home-module.nix { inherit self; };
 
       checks.ruff = pkgs.runCommand "jellyfin-settings-ruff" { nativeBuildInputs = [ pkgs.ruff ]; } ''
         cd ${../.}

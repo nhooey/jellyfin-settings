@@ -5,11 +5,11 @@ python3Packages.buildPythonApplication {
   version = "0.1.0";
   pyproject = true;
   src = lib.fileset.toSource {
-    root = ../.;
+    root = ../../.;
     fileset = lib.fileset.unions [
-      ../pyproject.toml
-      ../src
-      ../tests
+      ../../pyproject.toml
+      ../../src
+      ../../tests
     ];
   };
   build-system = [ python3Packages.hatchling ];
